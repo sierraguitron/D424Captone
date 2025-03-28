@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout :: head"></head>
+
+<body>
+    <header></header> 
+
+    <div th:fragment="content" style="font-family: Verdana, Arial, sans-serif;">
+        
+                <h2 style="text-align: center;">Databases</h2>
+                 
+                 <div class="container mx-1 mb-1" style="align-content: center;">
+                 <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Assets</td>
+                            <td>All equipment sans cables for all sites</td>
+                            <td><a href="/assets" class="btn btn-sm btn-outline-primary">Go To Assets</a></td>
+                        </tr> 
+                        <tr>
+                            <td>Cables</td>
+                            <td>All cables to each node</td>
+                            <td><a href="#" class="btn btn-sm btn-outline-primary">Go To Cables</a></td>
+                        </tr>
+                        <tr>
+                            <td>-future-</td>
+                            <td>-future description-</td>
+                            <td><a href="#" class="btn btn-sm btn-outline-primary">Im for fun</a></td>
+                        </tr>
+                    </tbody>
+                 </table>
+                </div>
+    </div>
+
+</body>
+</html>
