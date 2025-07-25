@@ -15,16 +15,36 @@ public class mainController {
     @GetMapping("/assets")
     public String goAssets(Model model) {
         model.addAttribute("pageTitle", "Assets Table");
-        model.addAttribute("activePage", "assets");
+        model.addAttribute("activePage", "home");
         model.addAttribute("bodyContent", "assets");
         return "layout";
 
     }
-
+    @GetMapping("/assetDetails")
+    public String goAssetDetails(Model model) {
+        model.addAttribute("pageTitle", "Asset Details");
+        model.addAttribute("activePage", "details");
+        model.addAttribute("bodyContent", "assetDetails");
+        return "layout";
+    }
+    @GetMapping("/assetGroups")
+    public String goAssetGroups(Model model) {
+        model.addAttribute("pageTitle", "Asset Groups");
+        model.addAttribute("activePage", "groups");
+        model.addAttribute("bodyContent", "assetGroups");
+        return "layout";
+    }
+    @GetMapping("/assetLocations")
+    public String goAssetLocations(Model model) {
+        model.addAttribute("pageTitle", "Asset Locations");
+        model.addAttribute("activePage", "locations");
+        model.addAttribute("bodyContent", "assetLocations");
+        return "layout";
+    }
     @GetMapping("/createAsset") 
     public String goCreate(Model model) {
         model.addAttribute("pageTitle", "Create Asset");
-        model.addAttribute("activePage", "table");
+        model.addAttribute("activePage", "home");
         model.addAttribute("bodyContent", "createAsset");
         return "layout";
     }

@@ -23,12 +23,21 @@
                         <a style="font-family: Montserrat; font-weight: 500; font-size: 18px; font-stretch: extra-expanded;">GERRI</a>
                     </li>
                     <li>
-                        <a th:classappend="${activePage == 'home' ? ' active' : ''}" href="/assets">HOME</a>
-                    </li>
-                    <li>
                         <form th:action="@{/logout}" method="post" style="display: inline;">
                             <button type="submit" class="button">Logout</button>
                         </form>
+                    </li>
+                    <li>
+                        <a th:classappend="${activePage == 'home' ? ' active' : ''}" href="/assets">HOME</a>
+                    </li>
+                    <li>
+                        <a th:classappend="${activePage == 'details' ? ' active' : ''}" href="/assetDetails">Details</a>
+                    </li>
+                    <li>
+                        <a th:classappend="${activePage == 'groups' ? ' active' : ''}" href="/assetGroups">Groups</a>
+                    </li>
+                    <li>
+                        <a th:classappend="${activePage == 'locations' ? ' active' : ''}" href="/assetLocations">Locations</a>
                     </li>
                 </ul>
             </div>
