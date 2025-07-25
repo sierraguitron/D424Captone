@@ -1,4 +1,4 @@
-package com.sev1.gerri_front;
+package com.sev1.gerri;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

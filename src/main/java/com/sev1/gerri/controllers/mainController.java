@@ -6,21 +6,27 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class mainController {
-    
-    @GetMapping("/")
-    public String goHome(Model model) {
-        model.addAttribute("pageTitle", "Gerri Database");
-        model.addAttribute("activePage", "home");
-        model.addAttribute("bodyContent", "home");
-        return "layout";
+
+    @GetMapping("/login")
+    public String goLogin() {
+        return "login";
     }
 
     @GetMapping("/assets")
     public String goAssets(Model model) {
         model.addAttribute("pageTitle", "Assets Table");
-        model.addAttribute("activePage", "tables");
-        return "assets";
+        model.addAttribute("activePage", "assets");
+        model.addAttribute("bodyContent", "assets");
+        return "layout";
 
+    }
+
+    @GetMapping("/createAsset") 
+    public String goCreate(Model model) {
+        model.addAttribute("pageTitle", "Create Asset");
+        model.addAttribute("activePage", "table");
+        model.addAttribute("bodyContent", "createAsset");
+        return "layout";
     }
     
 }

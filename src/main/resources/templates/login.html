@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<form th:action="@{/login}" method="post">
+  <div><input name="username" placeholder="Username"/></div>
+  <div><input name="password" type="password" placeholder="Password"/></div>
+  <button type="submit">Login</button>
+
+  <div th:if="${param.error}">Invalid creds</div>
+  <div th:if="${param.logout}">Logged out</div>
+</form>
+
+</body>
+</html>

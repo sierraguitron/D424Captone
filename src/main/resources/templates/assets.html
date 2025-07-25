@@ -2,43 +2,48 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="layout :: head"></head>
-
 <body>
     <header></header> 
+    <main>
+    <div th:fragment="content">
+        <div style="display: flex; align-items: center; gap: 10px; ">
+            <div style="flex-direction: row; width: 50%">
+            <h2 style="margin: 5px;">Assets</h2>
+            <button style="margin: 5px;" class="button" type="button" onclick="window.location.href='/createAsset'">Create Asset</button>
+                <form id="exportForm" action="/api/assets/export" method="post">
+                    <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                    <input type="hidden" name=" _csrf_header" th:value="${_csrf.headerName}"/>
+                    <button type="submit" style="display:inline;margin-left: 10px" class="button">Export Selected</button>
+                </form>
+            </div>
+            <div style="flex-direction: row-reverse; width: 50%">
+                <form id="searchForm">
+                <input type="text" id="searchValue" maxlength="30" placeholder="Find..."/>
+                <span style="margin: 0 10px;"> in </span>
+                <select id="searchField" name="Columns">
+                    <option value="assetId">Asset ID</option>
+                    <option value="assetName">Asset Name</option>
+                    <option value="serialNumber">Serial Number</option>
+                    <option value="function">Function</option>
+                    <option value="componentId">Component ID</option>
+                    <option value="siteName">Site Name</option>
+                </select>
+                </form>
+            </div>
+        </div>
+            <table>
+                <thead id="assets-table-header">
+                <!-- Dynamically filled by JS-->
+                </thead>
+                <tbody id="assets-table-body">
+                <!-- Dynamically filled by JS-->
+                </tbody>
+            </table>
 
-    <div th:fragment="content" style="font-family: Verdana, Arial, sans-serif;">
-        
-                <h2 style="text-align: center;">Assets</h2>
-                 
-                 <div class="container mx-1 mb-1" style="align-content: center;">
-                 <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Table</th>
-                            <th>Description</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Assets</td>
-                            <td>All equipment sans cables for all sites</td>
-                            <td><a href="/assets" class="btn btn-sm btn-outline-primary">Go To Assets</a></td>
-                        </tr> 
-                        <tr>
-                            <td>Cables</td>
-                            <td>All cables to each node</td>
-                            <td><a href="#" class="btn btn-sm btn-outline-primary">Go To Cables</a></td>
-                        </tr>
-                        <tr>
-                            <td>-future-</td>
-                            <td>-future description-</td>
-                            <td><a href="#" class="btn btn-sm btn-outline-primary">Im for fun</a></td>
-                        </tr>
-                    </tbody>
-                 </table>
-                </div>
+        <script th:src="@{/js/assetfetch.js}"></script>    
     </div>
+    </main>
+    
 
 </body>
 </html>
