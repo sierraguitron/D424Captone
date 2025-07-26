@@ -57,8 +57,8 @@ async function handleAssetSubmit(event) {
         const createRes = await postJson('/api/assets', assetPayload);
         if (!createRes.ok) throw new Error('Asset creation failed!');
 
-        alert('Asset created successfully!');
-        form.reset();
+        alert('Asset created/updated successfully!');
+        window.location.href = "/assets";
     } catch (err) {
     console.error(err);
     alert(err.message);

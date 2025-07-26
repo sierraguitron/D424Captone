@@ -87,6 +87,12 @@ function renderAssets(data) {
         keys.forEach(key => {
             const cell = document.createElement("td");
             cell.textContent = asset[key];
+            if (key === "assetId") { //adds click to assetId
+                cell.style.cursor = "pointer";
+                cell.addEventListener("click", () => {
+                    window.location.href = `/assetSpecs?assetId=${asset[key]}`;
+                });
+            }
             row.appendChild(cell);
         });
         tbody.appendChild(row);
