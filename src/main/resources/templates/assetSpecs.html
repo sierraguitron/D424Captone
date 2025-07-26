@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+
+<body>
+    <header></header>
+    <div th:fragment="content">
+        <div th:if="${errorMessage}" class="error">
+            <p th:text="${errorMessage}"></p>
+        </div>
+        <h2 style="margin: 5px;">Asset Specs: </h2>
+        <div style="display: flex; align-items: baseline; gap: 10px;">
+            <div style="flex-direction: row; width: 50%">
+                <button class="button" onclick="window.location.href='/assets'"> &lt;&lt; Back to Assets</button>
+            </div>
+            <div style="flex-direction: row-reverse; width: 50%">
+                <a th:href="@{'/editAsset?assetId=' + ${specs.assetId}}" class="button">Edit Asset</a>
+                <a href="#" id="deleteAsset" th:attr="data-asset-id=${specs.assetId}" class="button">Delete Asset</a>
+            </div>
+        </div>
+
+        <div class="container"></div>
+            <div class="asset-container">
+                <fieldset class="asset-item">
+                    <legend>Asset </legend>
+                    <label>Asset ID <input type="text" th:value="${specs.assetId}" readonly></label> <br><br>
+                    <label>Asset Name <input type="text" th:value="${specs.assetName}" readonly></label> <br><br>
+                    <label>Serial Number <input type="text" th:value="${specs.serialNumber}" readonly></label> <br><br>
+                    <label>Comments <input type="text" th:value="${specs.comments}" readonly></label> <br><br>
+                </fieldset>
+
+                <fieldset class="asset-item">
+                    <legend>Group </legend>
+                    <label>Group ID <input type="text" th:value="${specs.group.groupID}" readonly></label> <br><br>
+                    <label>Site Name <input type="text" th:value="${specs.group.siteName}" readonly></label> <br><br>
+                    <label>State <input type="text" th:value="${specs.group.state}" readonly></label> <br><br>
+                    <label>Phase <input type="text" th:value="${specs.group.phase}" readonly></label> <br><br>
+                </fieldset>
+
+                <fieldset class="asset-item">
+                    <legend>Detail </legend>
+                    <label>Detail ID <input type="text" th:value="${specs.detail.detailID}" readonly></label> <br><br>
+                    <label>Function <input type="text" th:value="${specs.detail.function}" readonly></label> <br><br>
+                    <label>Purpose <input type="text" th:value="${specs.detail.purpose}" readonly></label> <br><br>
+                    <label>MBSE Part <input type="text" th:value="${specs.detail.mbsePart}" readonly></label> <br><br>
+                    <label>Component ID <input type="text" th:value="${specs.detail.componentId}" readonly></label> <br><br>
+                </fieldset>
+
+                <fieldset class="asset-item">
+                    <legend>Location </legend>
+                    <label>Location ID <input type="text" th:value="${specs.location.locationID}" readonly></label> <br><br>
+                    <label>Rack <input type="text" th:value="${specs.location.rack}" readonly></label> <br><br>
+                    <label>Rack U <input type="number" th:value="${specs.location.rackU}" readonly></label> <br><br>
+                    <label>Rack Face <input type="text" th:value="${specs.location.rackFace}" readonly></label> <br><br>
+                    <label>Rack U Slot <input type="text" th:value="${specs.location.rackUSlot}" readonly></label> <br><br>
+                    <label>Flipped? <input type="text" th:value="${specs.location.flipped}" readonly></label> <br><br>
+                </fieldset>
+            </div>
+        <script th:src="@{/js/assetDelete.js}"></script>
+    </div>
+
+</body>
+</html>

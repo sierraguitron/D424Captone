@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+
+<body>
+<header></header>
+<div th:fragment="content">
+    <h2 style="margin: 5px;">Asset Specs: </h2>
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+        <div style="flex-direction: row">
+            <a th:href="@{'/assetSpecs?assetId=' + ${specs.assetId}}" class="button"> &lt;&lt; Back to Asset</a>
+        </div>
+    </div>
+
+    <div class="container"></div>
+
+    <form id="assetForm" method="post">
+        <div class="asset-container">
+            <fieldset class="asset-item">
+                <legend>Asset </legend>
+                <label>Asset ID <input id="assetId" type="text" name="assetId" th:value="${specs.assetId}" ></label> <br><br>
+                <label>Asset Name <input id="assetName" type="text" name="assetName" th:value="${specs.assetName}" ></label> <br><br>
+                <label>Serial Number <input id="serialNumber" type="text" name="serialNumber" th:value="${specs.serialNumber}" ></label> <br><br>
+                <label>Comments <input id="comments" type="text" name="comments" th:value="${specs.comments}" ></label> <br><br>
+            </fieldset>
+
+            <fieldset class="asset-item">
+                <legend>Group </legend>
+                <label>Site Name <input id="siteName" type="text" name="siteName" th:value="${specs.group.siteName}" ></label> <br><br>
+                <label>State <input id="state" type="text" name="state" maxlength="1" th:value="${specs.group.state}" ></label> <br><br>
+                <label>Phase <input id="phase" type="text" name="phase" th:value="${specs.group.phase}" ></label> <br><br>
+            </fieldset>
+
+            <fieldset class="asset-item">
+                <legend>Detail </legend>
+                <label>Function <input id="function" type="text" name="function" th:value="${specs.detail.function}" ></label> <br><br>
+                <label>Purpose <input id="purpose" type="text" name="purpose" th:value="${specs.detail.purpose}" ></label> <br><br>
+                <label>MBSE Part <input id="mbsePart" type="text" name="mbsePart" th:value="${specs.detail.mbsePart}" ></label> <br><br>
+                <label>Component ID <input id="componentId" type="text" name="componentId" th:value="${specs.detail.componentId}" ></label> <br><br>
+            </fieldset>
+
+            <fieldset class="asset-item">
+                <legend>Location </legend>
+                <label>Rack <input id="rack" type="text" name="rack" th:value="${specs.location.rack}" ></label> <br><br>
+                <label>Rack U <input id="rackU" type="number" name="rackU" maxlength="3" th:value="${specs.location.rackU}" ></label> <br><br>
+                <label>Rack Face <input id="rackFace" type="text" name="rackFace" th:value="${specs.location.rackFace}" ></label> <br><br>
+                <label>Rack U Slot <input id="rackUSlot" type="text" name="rackUSlot" th:value="${specs.location.rackUSlot}" ></label> <br><br>
+                <label>Flipped? Check if true:
+                    <input type="checkbox" id="flipped" name="flipped" th:field="*{specs.location.flipped}">
+                </label> <br><br>
+            </fieldset>
+        </div>
+
+
+        <button class="button" type="submit">Update Asset</button>
+    </form>
+    <script th:src="@{/js/createAsset.js}" defer></script>
+</div>
+</body>
+</html>

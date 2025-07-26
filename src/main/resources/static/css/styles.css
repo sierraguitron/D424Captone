@@ -124,6 +124,10 @@ select {
     font-family: "Roboto";
     padding: 5px;
 }
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 /* End of styling the form */
 
