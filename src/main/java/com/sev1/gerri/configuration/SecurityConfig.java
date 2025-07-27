@@ -21,9 +21,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                /*.requiresChannel(channel -> channel
-                        .anyRequest().requiresSecure()
-                )*/
+
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers("/h2-console/**")
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())

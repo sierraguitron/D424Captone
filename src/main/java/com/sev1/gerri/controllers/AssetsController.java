@@ -55,26 +55,6 @@ public class AssetsController {
         return ResponseEntity.ok(results);
     }
 
-    /*@PostMapping("/checkCreate")
-    public ResponseEntity<Map<String, Object>> prepAsset(@RequestBody Asset payload) {
-        Long groupId = assetsService.checkGroup(payload.getGroup());
-        Long detailId = assetsService.checkDetail(payload.getDetail());
-        Long locationId = assetsService.checkLocation(payload.getLocation());
-
-        if (groupId == null || detailId == null || locationId == null) {
-            return ResponseEntity
-                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Failed to resolve or create one or more entities"));
-        }
-
-        Map<String, Object> ids = new HashMap<>();
-        ids.put("groupId", groupId);
-        ids.put("detailId", detailId);
-        ids.put("locationId", locationId);
-
-        return ResponseEntity.ok(ids);
-    }*/
-
     @PostMapping
     public ResponseEntity<Asset> createAsset(@Valid @RequestBody Asset asset) {
         System.out.println(asset);
@@ -82,7 +62,7 @@ public class AssetsController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedAsset);
     }
 
-    @PutMapping
+    /*@PutMapping  //currently updated through createAsset. Leaving for future usage
     public ResponseEntity<Asset> updateAsset(@RequestParam String assetId, @RequestBody Asset updatedAsset) { 
         Optional<Asset> asset = assetsService.findByAssetId(assetId);
         if (asset.isPresent()) {
@@ -91,7 +71,8 @@ public class AssetsController {
         } else { 
             return ResponseEntity.status(HttpStatus.NOT_FOUND) .body(null);
         }
-    }
+    }*/
+
     @DeleteMapping
     public ResponseEntity<String> deleteAsset(@RequestParam String assetId) { 
         try{ 

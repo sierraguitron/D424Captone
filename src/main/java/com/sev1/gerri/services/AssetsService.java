@@ -95,7 +95,7 @@ public class AssetsService {
         };
     }
 
-    //save function
+    //save and update function
     @Transactional
     public Asset createOrUpdateAsset(Asset payload) {
         AssetLocation locationDto = payload.getLocation();
@@ -127,25 +127,11 @@ public class AssetsService {
         }
     }
 
-    @Transactional  //old, new above
-    public Asset saveAsset(Asset asset) {
-        AssetDetail detail = asset.getDetail();
-        AssetGroup group = asset.getGroup();
-        AssetLocation location = asset.getLocation();
-
-        detailsRepository.save(detail);
-        locationsRepository.save(location);
-        groupsRepository.save(group);
-
-        return assetsRepository.save(asset);
-    }
-
-    //update function
-    @Transactional
+    /*(@Transactional //currently updated using createOrUpdateAsset function. Leaving for future support
     public Asset updateAsset(String assetId, Asset updatedAsset) { 
         Asset asset = findByAssetId(assetId).orElseThrow(()-> new RuntimeException("Asset not found"));
         BeanUtils.copyProperties(updatedAsset, asset, "id");
-        return assetsRepository.save(asset); }
+        return assetsRepository.save(asset); } */
 
     //delete function
     @Transactional
