@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.sev1</groupId>
 	<artifactId>gerri-front</artifactId>
-	<version>1.0.1-MVP</version>
+	<version>1.0.2-MVP</version>
 	<name>gerri-front</name>
 	<description>FrontEnd for GERRI</description>
 	<url/>
