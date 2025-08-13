@@ -49,7 +49,7 @@ async function deleteAsset(assetId) {
 async function deleteMapping(url) {
     return fetch(url, {
         method: 'DELETE',
-        credentials: 'same-origin',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
             [header]: token

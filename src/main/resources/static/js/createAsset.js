@@ -67,7 +67,7 @@ async function handleAssetSubmit(event) {
 async function postJson(url, body) {
     return fetch(url, {
         method: 'POST',
-        credentials: 'same-origin',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
             [header]: token
